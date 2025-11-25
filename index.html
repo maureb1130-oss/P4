@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - My Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+
+<style>
+body {
+    font-family: Bebas Neue, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url(https://1rkp8efoi5.ucarecd.net/8938ff7e-7b7e-49bf-a790-2c3056c4b96e/slimebg.gif);
+    background-size: cover;
+}
+
+header {
+    font-size: larger;
+    color: white;
+    background-color: #6c389e;
+    padding: 20px 0;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
+
+nav li {
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: rgb(255, 213, 0);
+}
+
+#greeting, #datetime {
+    font-size: large;
+    color: white;
+}
+
+section {
+    font-size: x-large;
+    padding: 40px;
+    text-align: center;
+    color: rgb(41, 0, 72);
+}
+
+footer {
+    background: #6c389e;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome!</h1>
+    <p id="greeting"></p>
+    <p id="datetime"></p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="About Page.html">About</a></li>
+            <li><a href="Services Page.html">Services</a></li>
+            <li><a href="Contact Page.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <h2><strong>Welcome to My Webpage!</strong></h2>
+    <p>Have a look around in our:</p>
+    <p>About section</p>
+    <p>Services Section</p>
+    <p>Contact Section</p>
+</section>
+
+<script>
+const greeting = document.getElementById("greeting");
+if (greeting) {
+    const hour = new Date().getHours();
+    let text = "";
+    if (hour < 12) text = "Good Morning!";
+    else if (hour < 18) text = "Good Afternoon!";
+    else text = "Good Evening!";
+    greeting.textContent = text;
+}
+
+const datetime = document.getElementById("datetime");
+if (datetime) {
+    setInterval(() => {
+        const now = new Date();
+        datetime.textContent = now.toLocaleString();
+    }, 1000);
+}
+</script>
+
+<footer>
+    <p>&copy; 2025 P4 | 202412290</p>
+</footer>
+
+</body>
+</html>

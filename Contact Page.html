@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+
+    <style>
+        body {
+            font-family: "Bebas Neue", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url(https://1rkp8efoi5.ucarecd.net/8938ff7e-7b7e-49bf-a790-2c3056c4b96e/slimebg.gif);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header {
+            font-size: larger;
+            color: white;
+            background-color: #6c389e;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 90px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: rgb(255, 213, 0);
+        }
+
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        #greeting, #datetime {
+            color: white;
+            font-size: 20px;
+            margin: 5px 0;
+        }
+
+        section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: solid 1px #aaa;
+        }
+
+        button {
+            padding: 10px;
+            background: #421d72;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #6c389e;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+    <p id="greeting"></p>
+    <p id="datetime"></p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About Page.html">About</a></li>
+            <li><a href="Services Page.html">Services</a></li>
+            <li><a class="active" href="Contact Page.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <form id="contactForm">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>Message:</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit">Send</button>
+    </form>
+    <p id="formMessage"></p>
+</section>
+
+<script>
+// Greeting
+const greeting = document.getElementById("greeting");
+if (greeting) {
+    const hour = new Date().getHours();
+    greeting.textContent =
+        hour < 12 ? "Good Morning!" :
+        hour < 18 ? "Good Afternoon!" :
+        "Good Evening!";
+}
+
+// Date & Time
+const datetime = document.getElementById("datetime");
+if (datetime) {
+    setInterval(() => {
+        datetime.textContent = new Date().toLocaleString();
+    }, 1000);
+}
+
+// Form Validation
+const form = document.getElementById("contactForm");
+if (form) {
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+        const formMessage = document.getElementById("formMessage");
+
+        if (!name || !email || !message) {
+            formMessage.textContent = "Please fill out all fields.";
+            formMessage.style.color = "red";
+        } else {
+            formMessage.textContent = "Message sent successfully!";
+            formMessage.style.color = "green";
+            form.reset();
+        }
+    });
+}
+</script>
+
+<footer>
+    <p>&copy; 2025 P4 | 202412290</p>
+</footer>
+
+</body>
+</html>

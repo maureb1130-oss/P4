@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+
+<style>
+body {
+    font-family: Bebas Neue, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url(https://1rkp8efoi5.ucarecd.net/8938ff7e-7b7e-49bf-a790-2c3056c4b96e/slimebg.gif);
+    background-size: cover;
+}
+
+header {
+    color: white;
+    background-color: #6c389e;
+    text-align: center;
+    padding: 20px 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+    margin: 10px 0 0 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a.active {
+    text-decoration: underline;
+}
+
+nav a:hover {
+    color: rgb(255, 213, 0);
+}
+
+#greeting,
+#datetime {
+    font-size: large;
+    color: #fff9f9;
+}
+
+section {
+    font-size: x-large;
+    padding: 40px;
+    text-align: center;
+    color: rgb(41, 0, 72);
+}
+
+footer {
+    background: #6c389e;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>About Us</h1>
+    <p id="greeting"></p>
+    <p id="datetime"></p>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="About Page.html">About</a></li>
+            <li><a href="Services Page.html">Services</a></li>
+            <li><a href="Contact Page.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <h2>About this webpage</h2>
+    <p>
+        This webpage is an activity for my Web Design class, where it showcases my understanding of the activity
+        and application of HTML, CSS and JavaScript. As well as deploying this in GitHub Pages.
+    </p>
+    <p>
+        Created By: Maurize Denzelle J. Rebusit | 202412290 | mjrebusit@fit.edu.ph
+    </p>
+</section>
+
+<script>
+
+const greeting = document.getElementById("greeting");
+if (greeting) {
+    const hour = new Date().getHours();
+    let text = "";
+
+    if (hour < 12) text = "Good Morning!";
+    else if (hour < 18) text = "Good Afternoon!";
+    else text = "Good Evening!";
+
+    greeting.textContent = text;
+}
+
+const datetime = document.getElementById("datetime");
+if (datetime) {
+    setInterval(() => {
+        datetime.textContent = new Date().toLocaleString();
+    }, 1000);
+}
+</script>
+
+<footer>
+    <p>&copy; 2025 P4 | 202412290</p>
+</footer>
+
+</body>
+</html>
